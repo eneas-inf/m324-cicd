@@ -7,7 +7,8 @@ jobs:
   print:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Aktueller Workflow: $GITHUB_WORKFLOW"
+      - run: |
+          echo "Aktueller Workflow: $GITHUB_WORKFLOW"
 
   workflow_1:
     uses: ./.github/workflows/workflow_1.yml
