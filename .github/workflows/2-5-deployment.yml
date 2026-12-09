@@ -1,0 +1,23 @@
+# Aufgabe 2.5: build -> test -> deployment, deployment nur auf Branch "deployment"
+name: "2.5 Deployment"
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build"
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - run: echo "test"
+
+  deployment:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref_name == 'deployment'
+    steps:
+      - run: echo "deployment"

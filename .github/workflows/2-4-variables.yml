@@ -1,0 +1,26 @@
+# Aufgabe 2.4: Ausgabe von Repository, Branch, Workflow und Job über Variablen
+name: "2.4 Variablen"
+
+on: [push, workflow_dispatch]
+
+jobs:
+  print_variables:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Default-Umgebungsvariablen
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch:     $GITHUB_REF_NAME"
+          echo "Workflow:   $GITHUB_WORKFLOW"
+          echo "Job:        $GITHUB_JOB"
+      - name: Gleiche Werte über den github-Context
+        env:
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          WORKFLOW: ${{ github.workflow }}
+          JOB: ${{ github.job }}
+        run: |
+          echo "Repository: $REPO"
+          echo "Branch:     $BRANCH"
+          echo "Workflow:   $WORKFLOW"
+          echo "Job:        $JOB"

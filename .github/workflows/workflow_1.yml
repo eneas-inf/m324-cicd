@@ -1,0 +1,17 @@
+# Aufgabe 2.2: wiederverwendbarer Workflow, wird von main.yml gestartet
+name: workflow_1
+
+on: workflow_call
+
+env:
+  CURRENT_WORKFLOW: workflow_1
+
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    steps:
+      # github.workflow / GITHUB_WORKFLOW liefert in einem aufgerufenen Workflow
+      # den Namen des AUFRUFENDEN Workflows (main), darum eigene Variable
+      - run: |
+          echo "Aktueller Workflow: $CURRENT_WORKFLOW"
+          echo "GITHUB_WORKFLOW (Aufrufer): $GITHUB_WORKFLOW"

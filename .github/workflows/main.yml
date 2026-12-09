@@ -1,0 +1,16 @@
+# Aufgabe 2.2: startet workflow_1 und workflow_2
+name: main
+
+on: [push, workflow_dispatch]
+
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Aktueller Workflow: $GITHUB_WORKFLOW"
+
+  workflow_1:
+    uses: ./.github/workflows/workflow_1.yml
+
+  workflow_2:
+    uses: ./.github/workflows/workflow_2.yml
