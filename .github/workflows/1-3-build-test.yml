@@ -1,0 +1,28 @@
+# Aufgabe 1.3: build_1 und build_2 laufen parallel,
+# test_1 und test_2 starten erst, wenn beide Build-Jobs fertig sind.
+name: "1.3 Build und Test"
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build_1:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build_1"
+
+  build_2:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build_2"
+
+  test_1:
+    runs-on: ubuntu-latest
+    needs: [build_1, build_2]
+    steps:
+      - run: echo "test_1"
+
+  test_2:
+    runs-on: ubuntu-latest
+    needs: [build_1, build_2]
+    steps:
+      - run: echo "test_2"

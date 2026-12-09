@@ -1,0 +1,36 @@
+# Aufgabe 2.1: Hello World in C++ kompilieren (build) und ausführen (test)
+name: "2.1 C++ Hello World"
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Compile
+        run: |
+          mkdir -p bin
+          g++ -o bin/hello cpp/hello.cpp
+      # jeder Job läuft auf einem neuen Runner -> Programm als Artefakt weitergeben
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hello
+          path: bin/hello
+          retention-days: 1
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hello
+          path: bin
+      - name: Run program
+        run: |
+          # beim Upload gehen die Dateirechte verloren
+          chmod +x bin/hello
+          ./bin/hello
+          # Ausgabe prüfen: der Job schlägt fehl, wenn nicht "Hello World" ausgegeben wird
+          ./bin/hello | grep -q "Hello World"
